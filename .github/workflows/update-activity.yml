@@ -1,0 +1,44 @@
+name: Update Activity Basin
+
+on:
+  schedule:
+    # Weekly on Sunday at 04:00 UTC
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-activity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate dark and light activity SVGs
+        run: python scripts/generate_activity.py
+
+      - name: Publish SVGs to output branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT_DIR="$(mktemp -d)"
+          cp assets/activity-dark.svg "$OUT_DIR/activity-dark.svg"
+          cp assets/activity-light.svg "$OUT_DIR/activity-light.svg"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout --orphan output-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp "$OUT_DIR/activity-dark.svg" ./activity-dark.svg
+          cp "$OUT_DIR/activity-light.svg" ./activity-light.svg
+          git add activity-dark.svg activity-light.svg
+          git commit -m "chore: refresh activity basin SVGs"
+          git push --force origin output-tmp:output
