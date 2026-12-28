@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 48" width="100%" role="img" aria-label="Stack">
+  <style>
+    .hdr-title {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      fill: #F0F4F8;
+    }
+    .hdr-mote { animation: hdrPulse 6.2s ease-in-out infinite; }
+    @keyframes hdrPulse {
+      0%, 100% { opacity: 0.48; transform: scale(0.88); }
+      50%      { opacity: 1.00; transform: scale(1.16); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hdr-mote { animation: none !important; } }
+  </style>
+  <g transform="translate(18, 24)">
+    <rect x="-6" y="-6.5" width="4" height="4" transform="rotate(45 -4 -4.5)" fill="#7BB48D"/><rect x="2" y="-6.5" width="4" height="4" transform="rotate(45 4 -4.5)" fill="none" stroke="#7BB48D" stroke-width="1.2"/><rect x="-2" y="2" width="4" height="4" transform="rotate(45 0 4)" fill="#FFE2A3"/>
+  </g>
+  <text x="42" y="32.5" class="hdr-title">Stack</text>
+  <line x1="126" y1="24" x2="938" y2="24" stroke="#364C70" stroke-width="1.1"/>
+  <line x1="126" y1="24" x2="178" y2="24" stroke="#7BB48D" stroke-width="1.4" opacity="0.78"/>
+  <polygon points="944,20.5 947.5,24 944,27.5 940.5,24" fill="none" stroke="#7BB48D" stroke-width="1.1" opacity="0.82"/>
+  <g transform="translate(152, 24)">
+    <g class="hdr-mote"><circle r="5.5" fill="#7BB48D" opacity="0.22"/><circle r="1.9" fill="#7BB48D"/></g>
+  </g>
+</svg>

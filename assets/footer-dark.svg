@@ -1,21 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 178" width="100%" role="img" aria-label="Blue Lake pier with a wrought-iron Hallownest bench holding an open notebook, quill, and steaming tea mug beside a quiet cat watching a resting koi and crescent moon reflection">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 184" width="100%" role="img" aria-label="Blue Lake pier with a wrought-iron Hallownest bench holding an open notebook, quill, and steaming tea mug beside a playful cat reaching down toward a splashing koi beneath a crescent moon reflection">
   <defs>
     <linearGradient id="ft-sky-dark" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#0D1117"/>
-      <stop offset="100%" stop-color="#131B2E"/>
+      <stop offset="62%" stop-color="#14224A"/>
+      <stop offset="100%" stop-color="#1D2E65"/>
     </linearGradient>
     <linearGradient id="ft-water-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#16243B"/>
-      <stop offset="100%" stop-color="#0F1829"/>
+      <stop offset="0%" stop-color="#204470"/>
+      <stop offset="100%" stop-color="#142A52"/>
     </linearGradient>
     <radialGradient id="ft-lamp-glow-dark" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F6DFB3" stop-opacity="0.54"/>
-      <stop offset="48%" stop-color="#E6B873" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#E6B873" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFE2A3" stop-opacity="0.72"/>
+      <stop offset="44%" stop-color="#F0B85A" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#F0B85A" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="ft-clip-dark">
-      <rect x="0" y="0" width="960" height="178" rx="12"/>
-    </clipPath>
+    <radialGradient id="ft-bench-warm-dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F0B85A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F0B85A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ft-clip-dark"><rect x="0" y="0" width="960" height="184" rx="12"/></clipPath>
     <clipPath id="ft-koi-clip-dark">
       <path d="M 28,0 C 26,-7.5 16,-11 5,-10.5 C -5,-10 -13,-6 -22,-3.2 L -22,3.2 C -13,6 -5,10 5,10.5 C 16,11 26,7.5 28,0 Z"/>
     </clipPath>
@@ -25,245 +28,288 @@
     .colophon {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       font-size: 13.5px;
-      fill: #8EA8C3;
+      fill: #ABC2C5;
       letter-spacing: 0.03em;
     }
-    .lantern-glow { animation: lanternBreathe 6.5s ease-in-out infinite; }
-    .ripple-breathe { animation: rippleBreathe 6.4s ease-in-out infinite; }
-    .koi-float { animation: koiFloat 7.2s ease-in-out infinite; }
-    .koi-tail-swish { animation: footerTailSwish 3.4s ease-in-out infinite; }
-    .tea-steam { animation: steamRise 5.5s ease-in-out infinite; }
-    .cat-tail { animation: catTailSway 6.8s ease-in-out infinite; }
-    .cat-blink { animation: catBlink 7.8s ease-in-out infinite; }
-    .mote-drift { animation: moteDrift 7.0s ease-in-out infinite; }
-    @keyframes lanternBreathe {
-      0%, 100% { opacity: 0.72; }
-      50%      { opacity: 1.00; }
+    .lantern-glow { animation: lanternBreathe 6.0s ease-in-out infinite; }
+    .tea-steam { animation: steamRise 5.2s ease-in-out infinite; }
+    .mote-drift { animation: moteDrift 6.8s ease-in-out infinite; }
+
+    /* === SYNCED 12s PLAYFUL CAT and KOI MINI-STORY (all zero-origin pivots) === */
+    .koi-story { animation: koiStory 12s ease-in-out infinite; }
+    .koi-tail-swish { animation: koiTail 1.9s ease-in-out infinite; }
+    .ripple-rest { animation: rippleRest 12s ease-in-out infinite; }
+    .splash-ring { animation: splashRing 12s ease-out infinite; }
+    .splash-d1 { animation: drop1 12s ease-out infinite; }
+    .splash-d2 { animation: drop2 12s ease-out infinite; }
+    .splash-d3 { animation: drop3 12s ease-out infinite; }
+    .splash-d4 { animation: drop4 12s ease-out infinite; }
+    .cat-head-act { animation: catHead 12s ease-in-out infinite; }
+    .cat-paw-act { animation: catPaw 12s ease-in-out infinite; }
+    .cat-tail-act { animation: catTail 12s ease-in-out infinite; }
+    .cat-blink { animation: catBlink 12s ease-in-out infinite; }
+
+    @keyframes lanternBreathe { 0%, 100% { opacity: 0.72; } 50% { opacity: 1.00; } }
+    @keyframes steamRise { 0%, 100% { transform: translateY(0px); opacity: 0.22; } 50% { transform: translateY(-6px); opacity: 0.56; } }
+    @keyframes moteDrift { 0%, 100% { transform: translateY(0px); opacity: 0.55; } 50% { transform: translateY(-6px); opacity: 1.00; } }
+
+    /* Koi: glides left -> peeks/arcs up under paw -> splashes down -> swims back right -> rests */
+    @keyframes koiStory {
+      0%, 6%   { transform: translate(0px, 0px) rotate(0deg); }
+      24%      { transform: translate(-146px, -8px) rotate(4deg); }
+      33%      { transform: translate(-154px, -28px) rotate(18deg); }
+      43%      { transform: translate(-148px, -10px) rotate(-14deg); }
+      52%      { transform: translate(-142px, -2px) rotate(-6deg); }
+      60%      { transform: translate(-130px, 4px) rotate(165deg); }
+      78%      { transform: translate(-8px, 2px) rotate(180deg); }
+      85%, 100% { transform: translate(0px, 0px) rotate(0deg); }
     }
-    @keyframes rippleBreathe {
-      0%, 100% { transform: scale(0.98); opacity: 0.16; }
-      50%      { transform: scale(1.03); opacity: 0.30; }
+    @keyframes koiTail { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    @keyframes rippleRest {
+      0%, 10%, 82%, 100% { transform: scale(1.0); opacity: 0.30; }
+      24%, 72%           { transform: scale(1.12); opacity: 0.08; }
     }
-    @keyframes koiFloat {
-      0%, 100% { transform: translate(0px, 0px); }
-      50%      { transform: translate(-3px, -1.5px); }
+    /* Splash ring and 4 droplets fire cleanly at 33%..54% right where koi breaches under paw */
+    @keyframes splashRing {
+      0%, 31%, 60%, 100% { transform: scale(0.3); opacity: 0; }
+      34%                { transform: scale(0.45); opacity: 0.88; }
+      56%                { transform: scale(2.1); opacity: 0; }
     }
-    @keyframes footerTailSwish {
-      0%, 100% { transform: rotate(-7deg); }
-      50%      { transform: rotate(7deg); }
+    @keyframes drop1 {
+      0%, 33%, 54%, 100% { transform: translate(0, 0); opacity: 0; }
+      37%                { transform: translate(-12px, -20px); opacity: 0.95; }
+      50%                { transform: translate(-20px, -2px); opacity: 0; }
     }
-    @keyframes steamRise {
-      0%, 100% { transform: translateY(0px); opacity: 0.18; }
-      50%      { transform: translateY(-5px); opacity: 0.48; }
+    @keyframes drop2 {
+      0%, 34%, 55%, 100% { transform: translate(0, 0); opacity: 0; }
+      39%                { transform: translate(-3px, -26px); opacity: 0.92; }
+      52%                { transform: translate(-6px, -3px); opacity: 0; }
     }
-    @keyframes catTailSway {
-      0%, 100% { transform: rotate(-3.5deg); }
-      50%      { transform: rotate(3deg); }
+    @keyframes drop3 {
+      0%, 33%, 54%, 100% { transform: translate(0, 0); opacity: 0; }
+      38%                { transform: translate(11px, -22px); opacity: 0.95; }
+      51%                { transform: translate(18px, -2px); opacity: 0; }
+    }
+    @keyframes drop4 {
+      0%, 35%, 56%, 100% { transform: translate(0, 0); opacity: 0; }
+      41%                { transform: translate(20px, -14px); opacity: 0.88; }
+      53%                { transform: translate(28px, 0px); opacity: 0; }
+    }
+    /* Cat leans eagerly forward, double playful paw bat, relaxes and slow-blinks */
+    @keyframes catHead {
+      0%, 16%, 72%, 100% { transform: rotate(0deg) translate(0, 0); }
+      28%, 54%           { transform: rotate(13deg) translate(2px, 1px); }
+      62%                { transform: rotate(5deg) translate(1px, 0); }
+    }
+    @keyframes catPaw {
+      0%, 27%, 64%, 100% { transform: rotate(-14deg) translate(0, 0); opacity: 0; }
+      33%                { transform: rotate(-10deg) translate(3px, -1px); opacity: 1; }
+      39%                { transform: rotate(22deg) translate(5px, 4px); opacity: 1; }
+      45%                { transform: rotate(-4deg) translate(4px, 0px); opacity: 1; }
+      51%                { transform: rotate(26deg) translate(6px, 5px); opacity: 1; }
+      58%                { transform: rotate(-6deg) translate(2px, 1px); opacity: 0.7; }
+    }
+    @keyframes catTail {
+      0%, 18%, 74%, 100% { transform: rotate(-3deg); }
+      28%                { transform: rotate(9deg); }
+      37%                { transform: rotate(-11deg); }
+      46%                { transform: rotate(12deg); }
+      55%                { transform: rotate(-8deg); }
+      65%                { transform: rotate(4deg); }
     }
     @keyframes catBlink {
-      0%, 92%, 98%, 100% { transform: scaleY(0); }
-      95%                { transform: scaleY(1); }
+      0%, 82%, 90%, 100% { transform: scaleY(0); }
+      86%                { transform: scaleY(1); }
     }
-    @keyframes moteDrift {
-      0%, 100% { transform: translateY(0px); opacity: 0.55; }
-      50%      { transform: translateY(-5px); opacity: 0.96; }
-    }
+
     @media (prefers-reduced-motion: reduce) {
-      .lantern-glow, .ripple-breathe, .koi-float, .koi-tail-swish,
-      .tea-steam, .cat-tail, .cat-blink, .mote-drift {
+      .lantern-glow, .tea-steam, .mote-drift, .koi-story, .koi-tail-swish,
+      .ripple-rest, .splash-ring, .splash-d1, .splash-d2, .splash-d3, .splash-d4,
+      .cat-head-act, .cat-paw-act, .cat-tail-act, .cat-blink {
         animation: none !important;
       }
     }
   </style>
 
   <g clip-path="url(#ft-clip-dark)">
-    <!-- Calm sky & quiet Blue Lake water surface -->
-    <rect x="0" y="0" width="960" height="82" fill="url(#ft-sky-dark)"/>
-    <rect x="0" y="82" width="960" height="96" fill="url(#ft-water-dark)"/>
-    <line x1="0" y1="82" x2="960" y2="82" stroke="#2E4360" stroke-width="1" opacity="0.7"/>
+    <rect x="0" y="0" width="960" height="88" fill="url(#ft-sky-dark)"/>
+    <rect x="0" y="88" width="960" height="96" fill="url(#ft-water-dark)"/>
+    <line x1="0" y1="88" x2="960" y2="88" stroke="#5A84AE" stroke-width="1.1" opacity="0.8"/>
 
-    <!-- Blue Lake cavern vaulted arches & far-shore mist ridge -->
-    <g opacity="0.42">
-      <path d="M 0,0 L 180,0 C 120,16 58,34 0,64 Z" fill="#111A2B"/>
-      <path d="M 960,0 L 780,0 C 842,18 906,40 960,72 Z" fill="#111A2B"/>
-      <path d="M 710,82 Q 770,68 830,73 Q 895,62 960,70 L 960,82 Z" fill="#162236"/>
+    <!-- Blue Lake vaulted cavern arches & far-shore mist ridge -->
+    <g opacity="0.72">
+      <path d="M 0,0 L 188,0 C 122,18 58,38 0,68 Z" fill="#362E42" opacity="0.72"/>
+      <path d="M 960,0 L 772,0 C 838,20 906,42 960,76 Z" fill="#362E42" opacity="0.65"/>
+      <path d="M 700,88 Q 765,72 828,77 Q 892,65 960,74 L 960,88 Z" fill="#1D2E65"/>
     </g>
-    <path d="M 710,82 Q 770,94 830,90 Q 895,97 960,91 L 960,82 Z" fill="#1B2A42" opacity="0.20"/>
+    <path d="M 700,88 Q 765,100 828,96 Q 892,104 960,97 L 960,88 Z" fill="#ABC2C5" opacity="0.18"/>
 
-    <!-- Soft crescent moon in sky & gentle mirror reflection in water -->
-    <path d="M 656,28 A 14,14 0 1,0 656,52 A 11,11 0 1,1 656,28 Z" fill="#E6B873" opacity="0.90"/>
+    <!-- Crescent moon & shimmering golden reflection -->
+    <path d="M 656,28 A 14,14 0 1,0 656,52 A 11,11 0 1,1 656,28 Z" fill="#F0B85A" opacity="0.95"/>
+    <g opacity="0.38">
+      <line x1="636" y1="106" x2="668" y2="106" stroke="#F0B85A" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="628" y1="115" x2="674" y2="115" stroke="#F0B85A" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="639" y1="124" x2="666" y2="124" stroke="#F0B85A" stroke-width="1.0" stroke-linecap="round"/>
+      <line x1="644" y1="132" x2="660" y2="132" stroke="#F0B85A" stroke-width="0.75" stroke-linecap="round"/>
+    </g>
+
+    <!-- Soft seafoam water sheen -->
+    <line x1="420" y1="110" x2="540" y2="110" stroke="#ABC2C5" stroke-width="0.85" opacity="0.24" stroke-linecap="round"/>
+    <line x1="740" y1="128" x2="860" y2="128" stroke="#ABC2C5" stroke-width="0.85" opacity="0.22" stroke-linecap="round"/>
+    <line x1="500" y1="154" x2="590" y2="154" stroke="#ABC2C5" stroke-width="0.85" opacity="0.20" stroke-linecap="round"/>
+
+    <!-- Shimmering pier lantern reflection -->
     <g opacity="0.32">
-      <line x1="636" y1="100" x2="668" y2="100" stroke="#E6B873" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="628" y1="109" x2="674" y2="109" stroke="#E6B873" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="639" y1="118" x2="666" y2="118" stroke="#E6B873" stroke-width="0.9" stroke-linecap="round"/>
-      <line x1="644" y1="126" x2="660" y2="126" stroke="#E6B873" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="34" y1="114" x2="54" y2="114" stroke="#F0B85A" stroke-width="2" stroke-linecap="round"/>
+      <line x1="38" y1="122" x2="50" y2="122" stroke="#F0B85A" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="41" y1="130" x2="47" y2="130" stroke="#F0B85A" stroke-width="1.0" stroke-linecap="round"/>
+      <line x1="42" y1="138" x2="46" y2="138" stroke="#F0B85A" stroke-width="0.8" stroke-linecap="round"/>
     </g>
 
-    <!-- Gentle water horizon sheen lines -->
-    <line x1="420" y1="104" x2="540" y2="104" stroke="#8EA8C3" stroke-width="0.8" opacity="0.22" stroke-linecap="round"/>
-    <line x1="740" y1="122" x2="860" y2="122" stroke="#8EA8C3" stroke-width="0.8" opacity="0.20" stroke-linecap="round"/>
-    <line x1="500" y1="148" x2="590" y2="148" stroke="#8EA8C3" stroke-width="0.8" opacity="0.18" stroke-linecap="round"/>
-
-    <!-- Shimmering pier lantern reflection in water -->
-    <g opacity="0.24">
-      <line x1="36" y1="108" x2="52" y2="108" stroke="#E6B873" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="39" y1="116" x2="49" y2="116" stroke="#E6B873" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="41" y1="124" x2="47" y2="124" stroke="#E6B873" stroke-width="1.0" stroke-linecap="round"/>
-      <line x1="42" y1="132" x2="46" y2="132" stroke="#E6B873" stroke-width="0.8" stroke-linecap="round"/>
-    </g>
-
-    <!-- Subtle concentric ripple around the resting koi (zero-origin pivot) -->
-    <g transform="translate(520, 138)">
-      <g class="ripple-breathe">
-        <ellipse rx="68" ry="15" fill="none" stroke="#8EA8C3" stroke-width="0.95"/>
-        <ellipse rx="94" ry="20" fill="none" stroke="#8EA8C3" stroke-width="0.7" opacity="0.6"/>
+    <!-- Calm resting ripple under (520, 144) -->
+    <g transform="translate(520, 144)">
+      <g class="ripple-rest">
+        <ellipse rx="68" ry="15" fill="none" stroke="#ABC2C5" stroke-width="0.95"/>
+        <ellipse rx="94" ry="20" fill="none" stroke="#ABC2C5" stroke-width="0.7" opacity="0.6"/>
       </g>
     </g>
 
-    <!-- Resting coral-and-ivory koi (zero-origin float & tail pivots) -->
-    <g transform="translate(520, 138)">
-      <g class="koi-float">
-        <g transform="rotate(-176) scale(0.92)">
-          <path d="M 10,-8.5 C 5,-16 -2,-20 -9,-18.5 C -5,-13 -3,-10 1,-8.5 Z" fill="#E2DBD0" opacity="0.82"/>
-          <path d="M 10,8.5 C 5,16 -2,20 -9,18.5 C -5,13 -3,10 1,8.5 Z" fill="#E2DBD0" opacity="0.82"/>
+    <!-- Interactive Splash Burst right beneath the cat's reaching paw (368, 108) -->
+    <g transform="translate(368, 108)">
+      <g class="splash-ring">
+        <ellipse rx="24" ry="7" fill="none" stroke="#ABC2C5" stroke-width="1.4"/>
+      </g>
+      <g class="splash-d1"><circle r="2.2" fill="#ABC2C5"/></g>
+      <g class="splash-d2"><circle r="2.6" fill="#FFE2A3"/></g>
+      <g class="splash-d3"><circle r="2.1" fill="#ABC2C5"/></g>
+      <g class="splash-d4"><circle r="1.8" fill="#ABC2C5"/></g>
+    </g>
+
+    <!-- Interactive coral-and-ivory koi (glides up to pier, breaches, splashes, returns!) -->
+    <g transform="translate(520, 144)">
+      <g class="koi-story">
+        <g transform="rotate(-176) scale(0.96)">
+          <path d="M 10,-8.5 C 5,-16 -2,-20 -9,-18.5 C -5,-13 -3,-10 1,-8.5 Z" fill="#E8DFD3" opacity="0.88"/>
+          <path d="M 10,8.5 C 5,16 -2,20 -9,18.5 C -5,13 -3,10 1,8.5 Z" fill="#E8DFD3" opacity="0.88"/>
           <g transform="translate(-20, 0)">
             <g class="koi-tail-swish">
-              <path d="M 0,-2.8 C -7,-6.8 -13,-10.5 -17,-12 C -13.5,-4.8 -12,-1.2 -12.6,0 C -12,1.2 -13.5,4.8 -17,12 C -13,10.5 -7,6.8 0,2.8 Z" fill="#E2DBD0" opacity="0.9"/>
+              <path d="M 0,-2.8 C -7,-6.8 -13,-10.5 -17,-12 C -13.5,-4.8 -12,-1.2 -12.6,0 C -12,1.2 -13.5,4.8 -17,12 C -13,10.5 -7,6.8 0,2.8 Z" fill="#E8DFD3" opacity="0.94"/>
             </g>
           </g>
-          <path d="M 28,0 C 26,-7.5 16,-11 5,-10.5 C -5,-10 -13,-6 -22,-3.2 L -22,3.2 C -13,6 -5,10 5,10.5 C 16,11 26,7.5 28,0 Z" fill="#EFE9DC"/>
+          <path d="M 28,0 C 26,-7.5 16,-11 5,-10.5 C -5,-10 -13,-6 -22,-3.2 L -22,3.2 C -13,6 -5,10 5,10.5 C 16,11 26,7.5 28,0 Z" fill="#FAF1E6"/>
           <g clip-path="url(#ft-koi-clip-dark)">
-            <ellipse cx="14" cy="-1.5" rx="8" ry="6.5" fill="#D96B52"/>
-            <ellipse cx="-4" cy="2" rx="9.5" ry="7.2" fill="#D96B52"/>
-            <ellipse cx="-16" cy="-2" rx="4.6" ry="3.8" fill="#D96B52"/>
+            <ellipse cx="14" cy="-1.5" rx="8" ry="6.5" fill="#E06B50"/>
+            <ellipse cx="-4" cy="2" rx="9.5" ry="7.2" fill="#E06B50"/>
+            <ellipse cx="-16" cy="-2" rx="4.6" ry="3.8" fill="#E06B50"/>
           </g>
-          <circle cx="20" cy="-5.4" r="1.2" fill="#172338"/>
-          <circle cx="20" cy="5.4" r="1.2" fill="#172338"/>
+          <circle cx="20" cy="-5.4" r="1.2" fill="#141A28"/>
+          <circle cx="20" cy="5.4" r="1.2" fill="#141A28"/>
         </g>
       </g>
     </g>
 
-    <!-- Wooden pier extending peacefully from the left -->
+    <!-- Wooden pier (top edge y=90, deck 90..102) -->
     <g>
-      <rect x="78" y="96" width="12" height="58" rx="1" fill="#101724"/>
-      <rect x="190" y="96" width="12" height="62" rx="1" fill="#101724"/>
-      <rect x="302" y="96" width="12" height="66" rx="1" fill="#101724"/>
-      <ellipse cx="84" cy="154" rx="14" ry="3" fill="none" stroke="#8EA8C3" stroke-width="0.8" opacity="0.30"/>
-      <ellipse cx="196" cy="158" rx="15" ry="3" fill="none" stroke="#8EA8C3" stroke-width="0.8" opacity="0.30"/>
-      <ellipse cx="308" cy="162" rx="16" ry="3.2" fill="none" stroke="#8EA8C3" stroke-width="0.8" opacity="0.32"/>
-      <polygon points="0,84 336,84 344,96 0,96" fill="#232F42"/>
-      <rect x="0" y="96" width="344" height="10" fill="#161E2C"/>
-      <line x1="0" y1="84" x2="336" y2="84" stroke="#3F536E" stroke-width="1" opacity="0.85"/>
-      <line x1="56" y1="84" x2="58" y2="96" stroke="#101724" stroke-width="0.9" opacity="0.45"/>
-      <line x1="112" y1="84" x2="115" y2="96" stroke="#101724" stroke-width="0.9" opacity="0.45"/>
-      <line x1="168" y1="84" x2="171" y2="96" stroke="#101724" stroke-width="0.9" opacity="0.45"/>
-      <line x1="224" y1="84" x2="228" y2="96" stroke="#101724" stroke-width="0.9" opacity="0.45"/>
-      <line x1="280" y1="84" x2="285" y2="96" stroke="#101724" stroke-width="0.9" opacity="0.45"/>
+      <rect x="78" y="102" width="12" height="58" rx="1" fill="#121829"/>
+      <rect x="190" y="102" width="12" height="62" rx="1" fill="#121829"/>
+      <rect x="302" y="102" width="12" height="66" rx="1" fill="#121829"/>
+      <ellipse cx="84" cy="160" rx="14" ry="3" fill="none" stroke="#ABC2C5" stroke-width="0.85" opacity="0.34"/>
+      <ellipse cx="196" cy="164" rx="15" ry="3" fill="none" stroke="#ABC2C5" stroke-width="0.85" opacity="0.34"/>
+      <ellipse cx="308" cy="168" rx="16" ry="3.2" fill="none" stroke="#ABC2C5" stroke-width="0.85" opacity="0.36"/>
+      <polygon points="0,90 336,90 344,102 0,102" fill="#2E3A52"/>
+      <rect x="0" y="102" width="344" height="10" fill="#1D2538"/>
+      <line x1="0" y1="90" x2="336" y2="90" stroke="#6E8CAD" stroke-width="1" opacity="0.9"/>
+      <line x1="56" y1="90" x2="58" y2="102" stroke="#121829" stroke-width="0.9" opacity="0.48"/>
+      <line x1="112" y1="90" x2="115" y2="102" stroke="#121829" stroke-width="0.9" opacity="0.48"/>
+      <line x1="168" y1="90" x2="171" y2="102" stroke="#121829" stroke-width="0.9" opacity="0.48"/>
+      <line x1="224" y1="90" x2="228" y2="102" stroke="#121829" stroke-width="0.9" opacity="0.48"/>
+      <line x1="280" y1="90" x2="285" y2="102" stroke="#121829" stroke-width="0.9" opacity="0.48"/>
     </g>
 
-    <!-- Blue Lake wrought-iron pier lantern post (x=28, y=18..84) -->
+    <!-- Pier wrought-iron lantern w/ warmer amber pool -->
     <g>
-      <circle cx="44" cy="40" r="28" fill="url(#ft-lamp-glow-dark)" class="lantern-glow"/>
-      <path d="M 28,84 L 28,28 C 28,18 38,16 43,23 C 45,26 45,29 44,32"
-            fill="none" stroke="#1B2638" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M 28,84 L 28,28 C 28,18 38,16 43,23"
-            fill="none" stroke="#6E87A3" stroke-width="0.85" stroke-linecap="round" opacity="0.65"/>
-      <polygon points="39,34 49,34 47,45 41,45" fill="#E6B873" opacity="0.90"/>
-      <polygon points="40.5,35.5 47.5,35.5 46,43.5 42,43.5" fill="#F6DFB3" opacity="0.78"/>
-      <path d="M 37.5,34 L 44,29 L 50.5,34 Z M 39,34 L 41,45 L 47,45 L 49,34 M 44,34 L 44,45"
-            fill="none" stroke="#1B2638" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="44" cy="46" r="42" fill="url(#ft-lamp-glow-dark)" class="lantern-glow"/>
+      <path d="M 28,90 L 28,34 C 28,24 38,22 43,29 C 45,32 45,35 44,38" fill="none" stroke="#1E2B44" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 28,90 L 28,34 C 28,24 38,22 43,29" fill="none" stroke="#7FA0BF" stroke-width="0.9" stroke-linecap="round" opacity="0.72"/>
+      <polygon points="39,40 49,40 47,51 41,51" fill="#F0B85A" opacity="0.95"/>
+      <polygon points="40.5,41.5 47.5,41.5 46,49.5 42,49.5" fill="#FFE2A3" opacity="0.88"/>
+      <path d="M 37.5,40 L 44,35 L 50.5,40 Z M 39,40 L 41,51 L 47,51 L 49,40 M 44,40 L 44,51" fill="none" stroke="#1E2B44" stroke-width="1.2" stroke-linejoin="round"/>
     </g>
 
-    <!-- Wrought-iron Hallownest Bench (x=72..196, y=39..84) — 28px clear of lantern, 50px clear of cat tail -->
+    <!-- Wrought-iron Hallownest Bench (y=45..90) + soft warm lantern spill -->
     <g>
-      <ellipse cx="134" cy="84.5" rx="64" ry="2.8" fill="#000000" opacity="0.34"/>
-      <!-- Arched Gothic iron backrest -->
-      <path d="M 80,66 L 80,50 C 80,41 102,38 134,39 C 166,38 188,41 188,50 L 188,66"
-            fill="none" stroke="#1B2638" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M 80,66 L 80,50 C 80,41 102,38 134,39 C 166,38 188,41 188,50 L 188,66"
-            fill="none" stroke="#6E87A3" stroke-width="0.7" opacity="0.58"/>
-      <!-- 3 slender pointed Hallownest filigree arches inside backrest -->
-      <path d="M 96,65 L 96,52 Q 108,42 120,52 L 120,65 M 122,65 L 122,49 Q 134,38 146,49 L 146,65 M 148,65 L 148,52 Q 160,42 172,52 L 172,65"
-            fill="none" stroke="#1B2638" stroke-width="1.5"/>
-      <path d="M 134,40 L 134,65" stroke="#6E87A3" stroke-width="0.65" opacity="0.45"/>
-      <!-- Horizontal seat bar & tapered cabriole legs resting on planks y=84 -->
-      <rect x="72" y="65" width="124" height="4.2" rx="1.5" fill="#1B2638"/>
-      <line x1="74" y1="65.6" x2="194" y2="65.6" stroke="#6E87A3" stroke-width="0.75" opacity="0.6"/>
-      <path d="M 84,69 C 82,75 80,80 78,84 M 184,69 C 186,75 188,80 190,84"
-            fill="none" stroke="#1B2638" stroke-width="3.2" stroke-linecap="round"/>
-      <!-- Curved scroll armrests -->
-      <path d="M 80,54 C 72,54 71,62 76,65 M 188,54 C 196,54 197,62 192,65"
-            fill="none" stroke="#1B2638" stroke-width="2.1" stroke-linecap="round"/>
-      <path d="M 80,54 C 72,54 71,62 76,65 M 188,54 C 196,54 197,62 192,65"
-            fill="none" stroke="#6E87A3" stroke-width="0.6" opacity="0.52"/>
+      <ellipse cx="134" cy="70" rx="76" ry="28" fill="url(#ft-bench-warm-dark)"/>
+      <ellipse cx="134" cy="90.5" rx="64" ry="2.8" fill="#000000" opacity="0.38"/>
+      <path d="M 80,72 L 80,56 C 80,47 102,44 134,45 C 166,44 188,47 188,56 L 188,72" fill="none" stroke="#1E2B44" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 80,72 L 80,56 C 80,47 102,44 134,45 C 166,44 188,47 188,56 L 188,72" fill="none" stroke="#7FA0BF" stroke-width="0.75" opacity="0.68"/>
+      <path d="M 96,71 L 96,58 Q 108,48 120,58 L 120,71 M 122,71 L 122,55 Q 134,44 146,55 L 146,71 M 148,71 L 148,58 Q 160,48 172,58 L 172,71" fill="none" stroke="#1E2B44" stroke-width="1.5"/>
+      <path d="M 134,46 L 134,71" stroke="#7FA0BF" stroke-width="0.7" opacity="0.50"/>
+      <rect x="72" y="71" width="124" height="4.2" rx="1.5" fill="#1E2B44"/>
+      <line x1="74" y1="71.6" x2="194" y2="71.6" stroke="#7FA0BF" stroke-width="0.8" opacity="0.68"/>
+      <path d="M 84,75 C 82,81 80,86 78,90 M 184,75 C 186,81 188,86 190,90" fill="none" stroke="#1E2B44" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 80,60 C 72,60 71,68 76,71 M 188,60 C 196,60 197,68 192,71" fill="none" stroke="#1E2B44" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M 80,60 C 72,60 71,68 76,71 M 188,60 C 196,60 197,68 192,71" fill="none" stroke="#7FA0BF" stroke-width="0.65" opacity="0.58"/>
 
-      <!-- Personal Craft Props on the bench seat (y=65) -->
-      <!-- Open Cornifer-style notebook (x=100..136, y=58..65) -->
-      <g>
-        <path d="M 100,64 L 103,58.5 Q 111,57.5 118,60.2 L 118,65 L 100,65 Z" fill="#EDE5D5" stroke="#8A7E6B" stroke-width="0.6"/>
-        <path d="M 136,64 L 133,58.5 Q 125,57.5 118,60.2 L 118,65 L 136,65 Z" fill="#EDE5D5" stroke="#8A7E6B" stroke-width="0.6"/>
-        <line x1="118" y1="60" x2="118" y2="65" stroke="#8A7E6B" stroke-width="0.8"/>
-        <path d="M 105,61 L 115,61 M 104,63 L 114,63 M 121,61 L 131,61" stroke="#8A7E6B" stroke-width="0.55" opacity="0.65"/>
-        <!-- Slender feather quill resting across the right page -->
-        <path d="M 126,63 L 143,47" stroke="#6E87A3" stroke-width="1" stroke-linecap="round"/>
-        <path d="M 132,57 C 134,51 140,46 144,46.5 C 143,51 138,56 132,57 Z" fill="#EDE5D5" stroke="#8A7E6B" stroke-width="0.55"/>
-      </g>
+      <!-- Open Cornifer-style notebook + quill -->
+      <path d="M 100,70 L 103,64.5 Q 111,63.5 118,66.2 L 118,71 L 100,71 Z" fill="#F2EAD8" stroke="#7D705B" stroke-width="0.6"/>
+      <path d="M 136,70 L 133,64.5 Q 125,63.5 118,66.2 L 118,71 L 136,71 Z" fill="#F2EAD8" stroke="#7D705B" stroke-width="0.6"/>
+      <line x1="118" y1="66" x2="118" y2="71" stroke="#7D705B" stroke-width="0.8"/>
+      <path d="M 105,67 L 115,67 M 104,69 L 114,69 M 121,67 L 131,67" stroke="#7D705B" stroke-width="0.55" opacity="0.68"/>
+      <path d="M 126,69 L 143,53" stroke="#7FA0BF" stroke-width="1" stroke-linecap="round"/>
+      <path d="M 132,63 C 134,57 140,52 144,52.5 C 143,57 138,62 132,63 Z" fill="#F2EAD8" stroke="#7D705B" stroke-width="0.55"/>
 
-      <!-- Warm stoneware tea mug (x=152..165, y=54..65) + 2 rising steam wisps -->
-      <g>
-        <path d="M 164,57 C 168.5,57 168.5,63 164,63" fill="none" stroke="#6D7E91" stroke-width="1.5" stroke-linecap="round"/>
-        <rect x="152" y="54.5" width="12" height="10.5" rx="1.6" fill="#6D7E91"/>
-        <line x1="152.6" y1="55.3" x2="163.4" y2="55.3" stroke="#A8BACD" stroke-width="1"/>
-        <g transform="translate(156, 51)">
-          <g class="tea-steam">
-            <path d="M 0,0 C -2,-4 2,-8 0,-12" fill="none" stroke="#8EA8C3" stroke-width="1.0" stroke-linecap="round"/>
-          </g>
-        </g>
-        <g transform="translate(161, 50)">
-          <g class="tea-steam" style="animation-delay:-2.7s;">
-            <path d="M 0,0 C 2,-4 -2,-8 0,-13" fill="none" stroke="#8EA8C3" stroke-width="0.9" stroke-linecap="round"/>
-          </g>
-        </g>
-      </g>
+      <!-- Warm tea mug + steam wisps -->
+      <path d="M 164,63 C 168.5,63 168.5,69 164,69" fill="none" stroke="#7B92A8" stroke-width="1.5" stroke-linecap="round"/>
+      <rect x="152" y="60.5" width="12" height="10.5" rx="1.6" fill="#7B92A8"/>
+      <line x1="152.6" y1="61.3" x2="163.4" y2="61.3" stroke="#C5D7E6" stroke-width="1"/>
+      <g transform="translate(156, 57)"><g class="tea-steam"><path d="M 0,0 C -2,-4 2,-8 0,-12" fill="none" stroke="#ABC2C5" stroke-width="1.1" stroke-linecap="round"/></g></g>
+      <g transform="translate(161, 56)"><g class="tea-steam" style="animation-delay:-2.6s;"><path d="M 0,0 C 2,-4 -2,-8 0,-13" fill="none" stroke="#ABC2C5" stroke-width="1.0" stroke-linecap="round"/></g></g>
     </g>
 
-    <!-- The exact same cat from the pond hero (zero-origin pivots for tail sway & periodic blink) -->
-    <g transform="translate(274, 38)">
-      <!-- Tail draped calmly along planks (pivot at base 8,44 -> global 282,82) -->
+    <!-- Playful Cat (zero-origin pivots for tail wag, head lean, paw bat & slow blink!) -->
+    <g transform="translate(274, 44)">
+      <!-- Tail (pivot at 8,44) -->
       <g transform="translate(8, 44)">
-        <g class="cat-tail">
-          <path d="M 0,0 C -12,0 -22,3 -30,1 C -34,0 -36,-3 -33,-5"
-                fill="none" stroke="#1E2839" stroke-width="5.2" stroke-linecap="round"/>
-          <path d="M -2,-1.5 C -12,-1.5 -22,1.5 -30,-0.5"
-                fill="none" stroke="#8EA8C3" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+        <g class="cat-tail-act">
+          <path d="M 0,0 C -12,0 -22,3 -30,1 C -34,0 -36,-3 -33,-5" fill="none" stroke="#1F2A3E" stroke-width="5.2" stroke-linecap="round"/>
+          <path d="M -2,-1.5 C -12,-1.5 -22,1.5 -30,-0.5" fill="none" stroke="#ABC2C5" stroke-width="0.95" stroke-linecap="round" opacity="0.52"/>
         </g>
       </g>
-      <path d="M 10,44 C 7,35 10,22 18,17 C 24,14 31,15 35,20 C 40,26 42,35 42,44 C 42,45.8 39,46.4 35,46.4 L 13,46.4 C 11,46.4 10,45.4 10,44 Z"
-            fill="#1E2839"/>
-      <path d="M 31,18 C 30,11 35,6 41,7 C 47,8 51,13 50,19 C 49,25 43,27 36,25 C 32,24 31,21 31,18 Z"
-            fill="#1E2839"/>
-      <path d="M 33,10 L 34,2 L 40,7.5 Z" fill="#1E2839"/>
-      <path d="M 43,7.5 L 49,3 L 48.5,12 Z" fill="#1E2839"/>
-      <path d="M 12,30 C 15,20 24,16 31,16 M 34,3 L 39.5,7.3 M 49,13 C 50,16 49,20 47,22"
-            fill="none" stroke="#8EA8C3" stroke-width="1.25" stroke-linecap="round" opacity="0.80"/>
-      <circle cx="45.2" cy="16.2" r="1.45" fill="#E6B873"/>
-      <!-- Slow periodic blink eyelid (zero-origin pivot at 45.2, 16.2) -->
-      <g transform="translate(45.2, 16.2)">
-        <g class="cat-blink">
-          <rect x="-2" y="-1.8" width="4" height="3.6" rx="1" fill="#1E2839"/>
+      <!-- Body -->
+      <path d="M 10,44 C 7,35 10,22 18,17 C 24,14 31,15 35,20 C 40,26 42,35 42,44 C 42,45.8 39,46.4 35,46.4 L 13,46.4 C 11,46.4 10,45.4 10,44 Z" fill="#1F2A3E"/>
+      <path d="M 12,30 C 15,20 24,16 31,16" fill="none" stroke="#ABC2C5" stroke-width="1.25" stroke-linecap="round" opacity="0.82"/>
+
+      <!-- Playful reaching paw (pivot inside front shoulder 34,35 so arm never detaches) -->
+      <g transform="translate(34, 35)">
+        <g class="cat-paw-act">
+          <path d="M -6,-4.2 L 22,-1.5 C 27.5,-0.8 29,4.2 24.5,6.2 C 22,7.2 19,6.0 16,5.0 L -6,4.2 Z" fill="#1F2A3E"/>
+          <path d="M -2,-3.6 L 22,-1.1 C 25.2,-0.6 26.8,1.2 26.4,3.0" fill="none" stroke="#ABC2C5" stroke-width="0.95" stroke-linecap="round" opacity="0.72"/>
+        </g>
+      </g>
+
+      <!-- Head + ears + eye + blink eyelid (pivot at neck 30,20) -->
+      <g transform="translate(30, 20)">
+        <g class="cat-head-act">
+          <path d="M 1,-2 C 0,-9 5,-14 11,-13 C 17,-12 21,-7 20,-1 C 19,5 13,7 6,5 C 2,4 1,1 1,-2 Z" fill="#1F2A3E"/>
+          <path d="M 3,-10 L 4,-18 L 10,-12.5 Z" fill="#1F2A3E"/>
+          <path d="M 13,-12.5 L 19,-17 L 18.5,-8 Z" fill="#1F2A3E"/>
+          <path d="M 4,-17 L 9.5,-12.7 M 19,-7 C 20,-4 19,0 17,2" fill="none" stroke="#ABC2C5" stroke-width="1.25" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="15.2" cy="-3.8" r="1.5" fill="#F0B85A"/>
+          <g transform="translate(15.2, -3.8)">
+            <g class="cat-blink"><rect x="-2" y="-1.8" width="4" height="3.6" rx="1" fill="#1F2A3E"/></g>
+          </g>
         </g>
       </g>
     </g>
 
-    <!-- 6 drifting Blue Lake Lumafly motes (clear of Alexandria, Egypt) -->
-    <g transform="translate(64, 34)"><g class="mote-drift" style="animation-duration:6.8s;animation-delay:-1.2s;"><circle r="4" fill="#E6B873" opacity="0.18"/><circle r="1.3" fill="#F6DFB3" opacity="0.88"/></g></g>
-    <g transform="translate(102, 22)"><g class="mote-drift" style="animation-duration:8.2s;animation-delay:-3.4s;"><circle r="3.6" fill="#E6B873" opacity="0.16"/><circle r="1.1" fill="#F6DFB3" opacity="0.82"/></g></g>
-    <g transform="translate(418, 42)"><g class="mote-drift" style="animation-duration:7.4s;animation-delay:-0.5s;"><circle r="4" fill="#E6B873" opacity="0.18"/><circle r="1.3" fill="#F6DFB3" opacity="0.86"/></g></g>
-    <g transform="translate(446, 26)"><g class="mote-drift" style="animation-duration:6.2s;animation-delay:-4.1s;"><circle r="3.6" fill="#E6B873" opacity="0.16"/><circle r="1.1" fill="#F6DFB3" opacity="0.80"/></g></g>
-    <g transform="translate(742, 46)"><g class="mote-drift" style="animation-duration:8.6s;animation-delay:-2.1s;"><circle r="4.2" fill="#E6B873" opacity="0.18"/><circle r="1.4" fill="#F6DFB3" opacity="0.88"/></g></g>
-    <g transform="translate(808, 30)"><g class="mote-drift" style="animation-duration:7.2s;animation-delay:-5.0s;"><circle r="3.8" fill="#E6B873" opacity="0.16"/><circle r="1.2" fill="#F6DFB3" opacity="0.84"/></g></g>
+    <!-- Drifting Blue Lake Lumafly motes -->
+    <g transform="translate(64, 34)"><g class="mote-drift" style="animation-duration:6.8s;animation-delay:-1.2s;"><circle r="5.5" fill="#F0B85A" opacity="0.26"/><circle r="1.5" fill="#FFE2A3" opacity="0.95"/></g></g>
+    <g transform="translate(106, 22)"><g class="mote-drift" style="animation-duration:8.2s;animation-delay:-3.4s;"><circle r="4.8" fill="#F0B85A" opacity="0.22"/><circle r="1.3" fill="#FFE2A3" opacity="0.90"/></g></g>
+    <g transform="translate(418, 44)"><g class="mote-drift" style="animation-duration:7.4s;animation-delay:-0.5s;"><circle r="5.5" fill="#F0B85A" opacity="0.26"/><circle r="1.5" fill="#FFE2A3" opacity="0.92"/></g></g>
+    <g transform="translate(448, 26)"><g class="mote-drift" style="animation-duration:6.2s;animation-delay:-4.1s;"><circle r="4.6" fill="#F0B85A" opacity="0.22"/><circle r="1.3" fill="#FFE2A3" opacity="0.88"/></g></g>
+    <g transform="translate(742, 46)"><g class="mote-drift" style="animation-duration:8.6s;animation-delay:-2.1s;"><circle r="5.8" fill="#F0B85A" opacity="0.26"/><circle r="1.6" fill="#FFE2A3" opacity="0.94"/></g></g>
+    <g transform="translate(808, 30)"><g class="mote-drift" style="animation-duration:7.2s;animation-delay:-5.0s;"><circle r="5.0" fill="#F0B85A" opacity="0.22"/><circle r="1.3" fill="#FFE2A3" opacity="0.90"/></g></g>
 
-    <!-- Quiet right-edge colophon -->
-    <text x="924" y="156" text-anchor="end" class="colophon">Alexandria, Egypt</text>
+    <text x="924" y="162" text-anchor="end" class="colophon">Alexandria, Egypt</text>
   </g>
 </svg>

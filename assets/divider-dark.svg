@@ -1,30 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 30" width="100%" aria-hidden="true">
-  <!-- Outer rules with carved hollow diamond terminals -->
-  <line x1="68" y1="15" x2="394" y2="15" stroke="#26344A" stroke-width="1"/>
-  <line x1="566" y1="15" x2="892" y2="15" stroke="#26344A" stroke-width="1"/>
-  <polygon points="60,12 63,15 60,18 57,15" fill="none" stroke="#6E85A1" stroke-width="1" opacity="0.60"/>
-  <polygon points="900,12 903,15 900,18 897,15" fill="none" stroke="#6E85A1" stroke-width="1" opacity="0.60"/>
-
-  <!-- Symmetrical Hallownest curved filigree brackets + charm-notch ticks -->
-  <path d="M 394,15 C 400,15 404,10 412,9 M 394,15 C 400,15 404,20 412,21"
-        fill="none" stroke="#6E85A1" stroke-width="0.9" stroke-linecap="round" opacity="0.62"/>
-  <polygon points="414,12.8 416.2,15 414,17.2 411.8,15" fill="#6E85A1" opacity="0.55"/>
-
-  <path d="M 566,15 C 560,15 556,10 548,9 M 566,15 C 560,15 556,20 548,21"
-        fill="none" stroke="#6E85A1" stroke-width="0.9" stroke-linecap="round" opacity="0.62"/>
-  <polygon points="546,12.8 548.2,15 546,17.2 543.8,15" fill="#6E85A1" opacity="0.55"/>
-
-  <!-- 5 delicate moon phases (preserved verbatim) + outer center filigree ring -->
-  <circle cx="430" cy="15" r="5.2" fill="#0D1117" stroke="#6E85A1" stroke-width="1" opacity="0.65"/>
+  <line x1="68" y1="15" x2="394" y2="15" stroke="#364C70" stroke-width="1"/>
+  <line x1="566" y1="15" x2="892" y2="15" stroke="#364C70" stroke-width="1"/>
+  <polygon points="60,12 63,15 60,18 57,15" fill="none" stroke="#7C9AB8" stroke-width="1" opacity="0.72"/>
+  <polygon points="900,12 903,15 900,18 897,15" fill="none" stroke="#7C9AB8" stroke-width="1" opacity="0.72"/>
+  <path d="M 394,15 C 400,15 404,10 412,9 M 394,15 C 400,15 404,20 412,21" fill="none" stroke="#7C9AB8" stroke-width="0.95" stroke-linecap="round" opacity="0.72"/>
+  <polygon points="414,12.8 416.2,15 414,17.2 411.8,15" fill="#7C9AB8" opacity="0.65"/>
+  <path d="M 566,15 C 560,15 556,10 548,9 M 566,15 C 560,15 556,20 548,21" fill="none" stroke="#7C9AB8" stroke-width="0.95" stroke-linecap="round" opacity="0.72"/>
+  <polygon points="546,12.8 548.2,15 546,17.2 543.8,15" fill="#7C9AB8" opacity="0.65"/>
+  <circle cx="430" cy="15" r="5.2" fill="#0D1117" stroke="#7C9AB8" stroke-width="1" opacity="0.72"/>
   <g transform="translate(455, 15)">
-    <circle r="5.6" fill="#0D1117" stroke="#6E85A1" stroke-width="1"/>
-    <path d="M 0,-5.6 A 5.6,5.6 0 0,0 0,5.6 A 2.6,5.6 0 0,1 0,-5.6 Z" fill="#E6B873" opacity="0.88"/>
+    <circle r="5.6" fill="#0D1117" stroke="#7C9AB8" stroke-width="1"/>
+    <path d="M 0,-5.6 A 5.6,5.6 0 0,0 0,5.6 A 2.6,5.6 0 0,1 0,-5.6 Z" fill="#F0B85A" opacity="0.92"/>
   </g>
-  <circle cx="480" cy="15" r="9.4" fill="none" stroke="#E6B873" stroke-width="0.75" opacity="0.34"/>
-  <circle cx="480" cy="15" r="6.4" fill="#E6B873"/>
+  <circle cx="480" cy="15" r="9.4" fill="none" stroke="#F0B85A" stroke-width="0.85" opacity="0.44"/>
+  <circle cx="480" cy="15" r="6.4" fill="#F0B85A"/>
   <g transform="translate(505, 15)">
-    <circle r="5.6" fill="#0D1117" stroke="#6E85A1" stroke-width="1"/>
-    <path d="M 0,-5.6 A 5.6,5.6 0 0,1 0,5.6 A 2.6,5.6 0 0,0 0,-5.6 Z" fill="#E6B873" opacity="0.88"/>
+    <circle r="5.6" fill="#0D1117" stroke="#7C9AB8" stroke-width="1"/>
+    <path d="M 0,-5.6 A 5.6,5.6 0 0,1 0,5.6 A 2.6,5.6 0 0,0 0,-5.6 Z" fill="#F0B85A" opacity="0.92"/>
   </g>
-  <circle cx="530" cy="15" r="5.2" fill="#0D1117" stroke="#6E85A1" stroke-width="1" opacity="0.65"/>
+  <circle cx="530" cy="15" r="5.2" fill="#0D1117" stroke="#7C9AB8" stroke-width="1" opacity="0.72"/>
 </svg>

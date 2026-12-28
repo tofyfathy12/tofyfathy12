@@ -25,53 +25,53 @@ OUT_DIR = pathlib.Path(__file__).resolve().parent.parent / "assets"
 THEMES = {
     "dark": {
         "canvas": "#0D1117",
-        "basin_rim_top": "#233046",
-        "basin_rim_left": "#182235",
-        "basin_rim_right": "#111927",
-        "water_base": "#131B2E",
-        "water_stroke": "#1F2D46",
+        "basin_rim_top": "#2A3E63",
+        "basin_rim_left": "#1D2E52",
+        "basin_rim_right": "#362E42",
+        "water_base": "#15284A",
+        "water_stroke": "#335178",
         "levels": [
-            ("#172237", "#141D30", "#101726"),  # 0: calm submerged water tile
-            ("#2E4361", "#24354E", "#1A273B"),  # 1: low slate stone
-            ("#4E6C8E", "#3D5571", "#2C3E53"),  # 2: rising sea-blue stone
-            ("#B88E52", "#96713E", "#73562E"),  # 3: warm lantern sandstone
-            ("#E6B873", "#C59753", "#96703B"),  # 4: lit lantern-gold peak
+            ("#172A4D", "#12213D", "#0E1A30"),  # 0: cobalt-teal calm water tile
+            ("#2E4E78", "#233C5E", "#1A2C46"),  # 1: City rain slate stone
+            ("#4D6F94", "#3B5776", "#2B4058"),  # 2: steel-teal rising stone
+            ("#C89445", "#A27636", "#7D5927"),  # 3: warm honey sandstone
+            ("#F0B85A", "#CC9844", "#99702E"),  # 4: lit honey-amber peak
         ],
-        "pacman": "#F0C987",
+        "pacman": "#F0B85A",
         "pacman_stroke": "#0D1117",
-        "dot": "#E6B873",
-        "dot_dim": "#334766",
-        "text": "#CBD5E1",
-        "muted": "#7C91AA",
+        "dot": "#F0B85A",
+        "dot_dim": "#335178",
+        "text": "#EDF2F7",
+        "muted": "#8FAAC2",
         "label_bg": "#0D1117",
-        "legend_border": "#263348",
-        "filigree": "#344968",
-        "mote": "#E6B873",
+        "legend_border": "#38567D",
+        "filigree": "#4D6F94",
+        "mote": "#F0B85A",
     },
     "light": {
         "canvas": "#F5F1E8",
-        "basin_rim_top": "#DED7C8",
-        "basin_rim_left": "#C8BFAF",
-        "basin_rim_right": "#B5AC9C",
-        "water_base": "#E3EBF0",
-        "water_stroke": "#C6D5E0",
+        "basin_rim_top": "#DCD3C2",
+        "basin_rim_left": "#C8BEB8",
+        "basin_rim_right": "#B5A8AE",
+        "water_base": "#D7E6EE",
+        "water_stroke": "#9FB9C9",
         "levels": [
-            ("#DBE5EC", "#CFDCE5", "#C2D1DC"),  # 0: calm shallow pool tile
-            ("#A9C0D1", "#92ACC0", "#7B96AC"),  # 1: cool wet limestone
-            ("#6F90A8", "#587890", "#456178"),  # 2: slate harbor stone
-            ("#C89B54", "#A97F40", "#896430"),  # 3: sunlit brass stone
+            ("#D2E2EC", "#C2D6E2", "#B2C9D6"),  # 0: luminous sea-glass water tile
+            ("#8DB0C7", "#7498B0", "#5C7E96"),  # 1: sunlit harbor limestone
+            ("#557C9E", "#426482", "#314C66"),  # 2: cobalt-teal slate stone
+            ("#C4882E", "#A16E23", "#7D5419"),  # 3: warm antique amber
             ("#9E5B2A", "#82481F", "#653616"),  # 4: antique bronze-ochre peak
         ],
         "pacman": "#9E5B2A",
         "pacman_stroke": "#F5F1E8",
-        "dot": "#B5863A",
-        "dot_dim": "#B7C7D4",
+        "dot": "#C4882E",
+        "dot_dim": "#A9C0CF",
         "text": "#172338",
-        "muted": "#58728C",
+        "muted": "#4F6B85",
         "label_bg": "#F5F1E8",
-        "legend_border": "#CFC8B8",
-        "filigree": "#9A8F7C",
-        "mote": "#B5863A",
+        "legend_border": "#C5BAAB",
+        "filigree": "#8D7F7A",
+        "mote": "#C4882E",
     },
 }
 
@@ -351,7 +351,7 @@ def render_svg(
                     f'  <polygon points="{poly([p_se, p_ne, b_ne, b_se])}" fill="{right_col}"/>'
                 )
                 # Subtle top highlight stroke for crafted bevel
-                hi = "#F6DFB3" if (theme_name == "dark" and lvl == 4) else ("#FFFFFF" if theme_name == "light" else "#8EA8C3")
+                hi = "#FFE2A3" if (theme_name == "dark" and lvl == 4) else ("#FFFFFF" if theme_name == "light" else "#ABC2C5")
                 blocks.append(
                     f'  <polygon points="{poly([p_nw, p_ne, p_se, p_sw])}" '
                     f'fill="{top_col}" stroke="{hi}" stroke-width="0.4" stroke-opacity="0.28"/>'

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 94" width="100%" role="img" aria-label="Quine-Mcclusky — Boolean SOP minimizer in C with CLI &amp; GTK interfaces · outputs all minimized expressions.">
+  <defs>
+    <linearGradient id="tab-quine-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8F4EC"/>
+      <stop offset="100%" stop-color="#ECE5DA"/>
+    </linearGradient>
+    <radialGradient id="notch-quine-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B88635" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#B88635" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .prj-title {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 400;
+      fill: #172338;
+      letter-spacing: 0.01em;
+    }
+    .prj-desc {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      fill: #4F6B85;
+    }
+    .prj-arrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      fill: #B88635;
+    }
+    .charm-pulse { animation: charmPulse 5.4s ease-in-out infinite; }
+    @keyframes charmPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50%      { opacity: 1.00; transform: scale(1.12); }
+    }
+    @media (prefers-reduced-motion: reduce) { .charm-pulse { animation: none !important; } }
+  </style>
+
+  <!-- Hallownest carved Lore Tablet -->
+  <rect x="0.75" y="0.75" width="958.5" height="92.5" rx="10" fill="url(#tab-quine-light)" stroke="#C5BAAB" stroke-width="1.15"/>
+  <!-- Top delicate koi-colored engraved hairline highlight -->
+  <line x1="26" y1="1.2" x2="210" y2="1.2" stroke="#B88635" stroke-width="1.8" opacity="0.82"/>
+  <!-- Subtle inner carved diamond corner pips -->
+  <polygon points="944,12 946.5,14.5 944,17 941.5,14.5" fill="none" stroke="#B88635" stroke-width="0.9" opacity="0.55"/>
+  <polygon points="944,77 946.5,79.5 944,82 941.5,79.5" fill="none" stroke="#6A86A1" stroke-width="0.9" opacity="0.45"/>
+
+  <!-- Left koi-colored medallion emblem (1:1 match to Hero pond koi) -->
+  <g transform="translate(46, 47)">
+    <circle r="24" fill="url(#notch-quine-light)" class="charm-pulse" style="animation-delay:-3.5s;"/>
+    <circle r="20" fill="#F5F1E8" stroke="#B88635" stroke-width="1.5" opacity="0.95"/>
+    <rect x="-9" y="-9" width="18" height="18" rx="2" fill="none" stroke="#B88635" stroke-width="1.5"/><line x1="0" y1="-9" x2="0" y2="9" stroke="#B88635" stroke-width="1.1" opacity="0.7"/><line x1="-9" y1="0" x2="9" y2="0" stroke="#B88635" stroke-width="1.1" opacity="0.7"/><circle cx="-4.5" cy="-4.5" r="2.2" fill="#B88635"/><circle cx="4.5" cy="4.5" r="2.2" fill="#B88635"/>
+  </g>
+
+  <!-- Title and concise verified engineering description -->
+  <text x="86" y="39" class="prj-title">Quine-Mcclusky</text>
+  <text x="86" y="65" class="prj-desc">Boolean SOP minimizer in C with CLI &amp; GTK interfaces · outputs all minimized expressions.</text>
+
+  <!-- Right-aligned quiet breathing koi notch + arrow -->
+  <g transform="translate(894, 47)">
+    <g class="charm-pulse" style="animation-delay:-3.5s;">
+      <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" fill="#B88635" opacity="0.85"/>
+    </g>
+  </g>
+  <text x="928" y="52.5" text-anchor="end" class="prj-arrow">↗</text>
+</svg>
