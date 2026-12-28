@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/pond-dark.svg?v=1" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/pond-light.svg?v=1" />
-    <img src="./assets/pond-dark.svg?v=1" width="100%" alt="Mostafa Fathy Ali — top-down koi pond where three koi represent fast-mult-playground, Milo Mail, and Quine-Mcclusky, watched by a quiet cat on the stone rim" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/pond-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/pond-light.svg?v=2" />
+    <img src="./assets/pond-dark.svg?v=2" width="100%" alt="Mostafa Fathy Ali — City of Tears rain courtyard with flanking wrought-iron lanterns framing a top-down stone koi pond where three koi represent fast-mult-playground, Milo Mail, and Quine-Mcclusky, watched by a perched cat" />
   </picture>
 
   <p><strong>Computer &amp; Systems Engineering · Alexandria University</strong></p>
@@ -11,9 +11,9 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg?v=1" />
-  <img src="./assets/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg?v=2" />
+  <img src="./assets/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 ### About
@@ -47,9 +47,9 @@ Studying Computer &amp; Systems Engineering at Alexandria University (expected 2
 <div align="center">
   <a href="https://github.com/tofyfathy12?tab=overview">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tofyfathy12/tofyfathy12/output/activity-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tofyfathy12/tofyfathy12/output/activity-light.svg" />
-      <img src="https://raw.githubusercontent.com/tofyfathy12/tofyfathy12/output/activity-dark.svg" width="100%" alt="3D isometric contribution basin showing the past 12 months of GitHub activity" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tofyfathy12/tofyfathy12/output/activity-dark.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tofyfathy12/tofyfathy12/output/activity-light.svg?v=2" />
+      <img src="https://raw.githubusercontent.com/tofyfathy12/tofyfathy12/output/activity-dark.svg?v=2" width="100%" alt="3D isometric contribution basin showing the past 12 months of GitHub activity" />
     </picture>
   </a>
 </div>
@@ -65,12 +65,20 @@ Studying Computer &amp; Systems Engineering at Alexandria University (expected 2
 | **Data &amp; Tooling** | PostgreSQL · SQLite · Git · Maven · GTK |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg?v=1" />
-  <img src="./assets/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg?v=2" />
+  <img src="./assets/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 <div align="center">
+  <a href="https://ysfw.github.io/signal-unknown/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/signal-dark.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/signal-light.svg?v=2" />
+      <img src="./assets/signal-dark.svg?v=2" width="100%" alt="A small bug waving toward a mossy iron relic pulsing with a faint crimson signal — …mweh? bapa-tzz! — unknown signal" />
+    </picture>
+  </a>
+  <br />
   <p>
     <a href="mailto:MostafaFathyAli25@gmail.com">MostafaFathyAli25@gmail.com</a>
     &nbsp;·&nbsp;
@@ -78,8 +86,8 @@ Studying Computer &amp; Systems Engineering at Alexandria University (expected 2
   </p>
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=1" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=1" />
-    <img src="./assets/footer-dark.svg?v=1" width="100%" alt="A quiet cat sitting on a wooden pier looking down at a koi fish and crescent moon reflection" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg?v=2" />
+    <img src="./assets/footer-dark.svg?v=2" width="100%" alt="Blue Lake pier with a wrought-iron Hallownest bench holding an open notebook, quill, and steaming tea mug beside a quiet cat watching a resting koi and crescent moon reflection" />
   </picture>
 </div>

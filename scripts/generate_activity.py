@@ -45,6 +45,8 @@ THEMES = {
         "muted": "#7C91AA",
         "label_bg": "#0D1117",
         "legend_border": "#263348",
+        "filigree": "#344968",
+        "mote": "#E6B873",
     },
     "light": {
         "canvas": "#F5F1E8",
@@ -58,9 +60,9 @@ THEMES = {
             ("#A9C0D1", "#92ACC0", "#7B96AC"),  # 1: cool wet limestone
             ("#6F90A8", "#587890", "#456178"),  # 2: slate harbor stone
             ("#C89B54", "#A97F40", "#896430"),  # 3: sunlit brass stone
-            ("#C85A3F", "#A94831", "#883825"),  # 4: koi-coral peak
+            ("#9E5B2A", "#82481F", "#653616"),  # 4: antique bronze-ochre peak
         ],
-        "pacman": "#C85A3F",
+        "pacman": "#9E5B2A",
         "pacman_stroke": "#F5F1E8",
         "dot": "#B5863A",
         "dot_dim": "#B7C7D4",
@@ -68,6 +70,8 @@ THEMES = {
         "muted": "#58728C",
         "label_bg": "#F5F1E8",
         "legend_border": "#CFC8B8",
+        "filigree": "#9A8F7C",
+        "mote": "#B5863A",
     },
 }
 
@@ -149,13 +153,6 @@ def build_grid(entries: List[Tuple[dt.date, int, int]]) -> Tuple[List[List[Tuple
     return grid, num_weeks
 
 
-def iso_project(gx: float, gy: float, ox: float, oy: float, tw: float, th: float) -> Tuple[float, float]:
-    """Project grid coords (week gx, day gy) into 2D isometric coordinates."""
-    sx = ox + (gx - gy) * (tw / 2.0)
-    sy = oy + (gx + gy) * (th / 2.0)
-    return sx, sy
-
-
 def poly(pts: List[Tuple[float, float]]) -> str:
     return " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
@@ -231,18 +228,15 @@ def render_svg(
     }}
     .meta {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 13.5px;
+      font-size: 14.5px;
       fill: {t["muted"]};
       letter-spacing: 0.01em;
     }}
     .month {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 12.5px;
+      font-size: 13px;
       fill: {t["muted"]};
       letter-spacing: 0.02em;
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .pac-actor {{ display: inline; }}
     }}
   </style>"""
     )
@@ -250,15 +244,25 @@ def render_svg(
     # Background rounded plate
     parts.append(f'  <rect x="0" y="0" width="{width}" height="{height}" rx="12" fill="{t["canvas"]}"/>')
 
-    # Header row
+    # Header row + Hallownest diamond end-caps
     parts.append(f'  <text x="36" y="38" class="title">Activity</text>')
     parts.append(
         f'  <text x="{width - 36}" y="38" text-anchor="end" class="meta">'
         f'{total:,} contributions · past 12 months</text>'
     )
     parts.append(
-        f'  <line x1="36" y1="50" x2="{width - 36}" y2="50" stroke="{t["water_stroke"]}" stroke-width="1"/>'
+        f'  <line x1="42" y1="50" x2="{width - 42}" y2="50" stroke="{t["water_stroke"]}" stroke-width="1"/>'
     )
+    for dx in (36, width - 36):
+        parts.append(
+            f'  <polygon points="{dx},46.5 {dx + 3.5},50 {dx},53.5 {dx - 3.5},50" '
+            f'fill="none" stroke="{t["filigree"]}" stroke-width="1" opacity="0.85"/>'
+        )
+
+    # Subtle static Lumafly pinpoints in safe open margins (clear of text, months, and basin)
+    for mx, my, mr in ((62, 92, 1.3), (88, 118, 1.1), (896, 152, 1.4), (868, 224, 1.2), (116, 76, 1.2)):
+        parts.append(f'  <circle cx="{mx}" cy="{my}" r="4.0" fill="{t["mote"]}" opacity="0.14"/>')
+        parts.append(f'  <circle cx="{mx}" cy="{my}" r="{mr}" fill="{t["mote"]}" opacity="0.62"/>')
 
     # Outer soft shadow under basin
     shadow_pts = [
@@ -274,6 +278,17 @@ def render_svg(
     right_wall = [cse, cne, (cne[0], cne[1] + rim_thick), (cse[0], cse[1] + rim_thick)]
     parts.append(f'  <polygon points="{poly(front_wall)}" fill="{t["basin_rim_left"]}"/>')
     parts.append(f'  <polygon points="{poly(right_wall)}" fill="{t["basin_rim_right"]}"/>')
+    # Subtle carved masonry seam ticks along the front stone wall (~70px spacing)
+    wall_len = math.hypot(cse[0] - csw[0], cse[1] - csw[1])
+    num_seams = max(1, int(wall_len // 70))
+    for k in range(1, num_seams):
+        f = k / num_seams
+        sx = csw[0] + (cse[0] - csw[0]) * f
+        sy = csw[1] + (cse[1] - csw[1]) * f
+        parts.append(
+            f'  <line x1="{sx:.1f}" y1="{sy + 0.5:.1f}" x2="{sx:.1f}" y2="{sy + rim_thick - 0.5:.1f}" '
+            f'stroke="{t["filigree"]}" stroke-width="0.9" opacity="0.32"/>'
+        )
 
     # Basin top stone deck with recessed water polygon
     parts.append(f'  <polygon points="{poly([cnw, cne, cse, csw])}" fill="{t["basin_rim_top"]}" stroke="{t["water_stroke"]}" stroke-width="0.9"/>')
@@ -366,28 +381,54 @@ def render_svg(
 
     # Deduplicate consecutive identical points and sample smooth polyline
     path_pts = [cell_tops[c][:2] for c in path_cells]
-    # Build SVG path string offset slightly above top surface (-3.5px) for clear sightline
+    # True cumulative Euclidean arc-length so static anchor (ax, ay) and dot timings
+    # match SMIL animateMotion's arc-length phase `start_phase` to < 1px!
+    cum_len: List[float] = [0.0]
+    for i in range(1, len(path_pts)):
+        seg = math.hypot(
+            path_pts[i][0] - path_pts[i - 1][0],
+            path_pts[i][1] - path_pts[i - 1][1],
+        )
+        cum_len.append(cum_len[-1] + seg)
+    total_len = cum_len[-1] if cum_len[-1] > 0 else 1.0
+
+    # Absolute route path for faint carved lantern channel line
     d_cmds = [f"M {path_pts[0][0]:.1f} {path_pts[0][1] - 3.5:.1f}"]
     for px, py in path_pts[1:]:
         d_cmds.append(f"L {px:.1f} {py - 3.5:.1f}")
     pac_path_d = " ".join(d_cmds)
 
-    # Faint carved channel line showing the lantern trail
     parts.append(
         f'  <path id="pac-route" d="{pac_path_d}" fill="none" stroke="{t["dot"]}" '
         f'stroke-width="1.15" stroke-opacity="0.22" stroke-linejoin="round" stroke-linecap="round"/>'
     )
 
-    # Small glowing lantern-dots placed sparsely along the route (every 3rd cell)
-    # Pac-Man starts at phase 0.35 (begin="-10.5s" on 30s dur), so dots behind 0.35 start dim
-    # and dots ahead glow bright, refreshing cleanly at wrap.
+    # Interpolate exact point (ax, ay) at arc-length fraction start_phase = 0.35
     dur_s = 30.0
-    n_pts = len(path_pts)
     start_phase = 0.35
+    target_len = start_phase * total_len
+    ax, ay = path_pts[0][0], path_pts[0][1] - 3.5
+    for i in range(1, len(path_pts)):
+        if cum_len[i] >= target_len:
+            seg = max(cum_len[i] - cum_len[i - 1], 1e-6)
+            u = (target_len - cum_len[i - 1]) / seg
+            ax = path_pts[i - 1][0] + (path_pts[i][0] - path_pts[i - 1][0]) * u
+            ay = (path_pts[i - 1][1] + (path_pts[i][1] - path_pts[i - 1][1]) * u) - 3.5
+            break
+
+    # Relative path shifted by (-ax, -ay) so static non-SMIL fallback renders directly on-board
+    rel_cmds = [f"M {path_pts[0][0] - ax:.1f} {path_pts[0][1] - 3.5 - ay:.1f}"]
+    for px, py in path_pts[1:]:
+        rel_cmds.append(f"L {px - ax:.1f} {py - 3.5 - ay:.1f}")
+    pac_rel_path_d = " ".join(rel_cmds)
+
+    # Small glowing lantern-dots placed sparsely along the route (every 3rd cell),
+    # synced via exact cumulative arc-length fraction `frac`.
+    n_pts = len(path_pts)
     dot_indices = list(range(0, n_pts, 3))
     for i in dot_indices:
         px, py = path_pts[i]
-        frac = i / max(n_pts - 1, 1)
+        frac = cum_len[i] / total_len
         t_eat = (frac - start_phase) % 1.0
         if frac >= start_phase:
             op0 = "0.92"
@@ -407,16 +448,18 @@ def render_svg(
             f'dur="{dur_s:.0f}s" repeatCount="indefinite"/></circle>'
         )
 
-    # Sleek minimal brass Pac-Man (clean wedge silhouette + gentle chomp, starts at 35% phase)
+    # Sleek minimal antique bronze/brass Pac-Man anchored at true 35% arc-length (never clips at 0,0!)
     parts.append(
-        f"""  <g class="pac-actor">
-    <path fill="{t["pacman"]}" stroke="{t["pacman_stroke"]}" stroke-width="1.2"
-      d="M 0,0 L 6.0,-4.4 A 7.4,7.4 0 1,0 6.0,4.4 Z">
-      <animate attributeName="d"
-        values="M 0,0 L 5.8,-4.6 A 7.4,7.4 0 1,0 5.8,4.6 Z;M 0,0 L 7.3,-0.7 A 7.4,7.4 0 1,0 7.3,0.7 Z;M 0,0 L 5.8,-4.6 A 7.4,7.4 0 1,0 5.8,4.6 Z"
-        dur="0.48s" repeatCount="indefinite"/>
-    </path>
-    <animateMotion dur="{dur_s:.0f}s" repeatCount="indefinite" rotate="auto" begin="-10.5s" path="{pac_path_d}"/>
+        f"""  <g transform="translate({ax:.1f}, {ay:.1f})">
+    <g class="pac-actor">
+      <path fill="{t["pacman"]}" stroke="{t["pacman_stroke"]}" stroke-width="1.2"
+        d="M 0,0 L 6.0,-4.4 A 7.4,7.4 0 1,0 6.0,4.4 Z">
+        <animate attributeName="d"
+          values="M 0,0 L 5.8,-4.6 A 7.4,7.4 0 1,0 5.8,4.6 Z;M 0,0 L 7.3,-0.7 A 7.4,7.4 0 1,0 7.3,0.7 Z;M 0,0 L 5.8,-4.6 A 7.4,7.4 0 1,0 5.8,4.6 Z"
+          dur="0.48s" repeatCount="indefinite"/>
+      </path>
+      <animateMotion dur="{dur_s:.0f}s" repeatCount="indefinite" rotate="auto" begin="-10.5s" path="{pac_rel_path_d}"/>
+    </g>
   </g>"""
     )
 
@@ -425,7 +468,7 @@ def render_svg(
     parts.append(
         f'  <text x="36" y="{leg_y}" class="meta">Updated weekly · carved stepping stones = active days</text>'
     )
-    lx = width - 36 - 5 * 14 - 46
+    lx = width - 36 - 5 * 14 - 48
     parts.append(f'  <text x="{lx - 10}" y="{leg_y}" text-anchor="end" class="meta">Less</text>')
     for i in range(5):
         sw = t["levels"][i][0]
